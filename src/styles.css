@@ -1,1 +1,81 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global theme variables and base styles */
+
+:root {
+	/* Peak Services — default theme mapped to provided palette */
+	/* Primary blues */
+	--accent: #3CD2F9;         /* Picton Blue (hover/active) */
+	--accent-600: #0950CD;     /* Sapphire (default link) */
+	--accent-soft: rgba(60,210,249,.14);
+
+	/* Fixed Peak Services brand colors (usable inside other themes) */
+	--ps-accent: #3CD2F9;      /* Picton Blue */
+	--ps-accent-600: #0950CD;  /* Sapphire */
+	--ps-accent-soft: rgba(60,210,249,.14);
+
+	/* Light base using brand tones */
+	--bg: #FFFFFF;             /* White */
+	--surface: #FFFFFF;        /* White cards */
+	--text: #04165D;           /* Oxford Blue (body text) */
+	--text-muted: #5567B0;     /* Softened blue for secondary text */
+	--border: #E6F0FF;         /* Subtle blue border */
+
+	/* Optional highlight/accent tint */
+	--highlight: #4AF3F8;      /* Turquoise */
+}
+
+/* Peak Productions — softened contrast, styled like Geek but with Productions palette */
+.theme-peak-productions {
+	/* Accents */
+	--accent: #8784c9;            /* Brocade (hover/active) */
+	--accent-600: #394ea7;        /* Dazzling Blue (default link) */
+	--accent-soft: rgba(135,132,201,.16); /* slightly softer tint */
+
+	/* Soft dark base using palette tones (gradient like Geek) */
+	--bg: linear-gradient(180deg, #0A0A12 0%, #0E1222 60%, #0B1638 100%); /* Infinite Night → Deep Blue */
+	--bg-base: #0A0A12; /* solid color for mixing in components */
+	--surface: #1a1921;           /* Lightened Dark Sapphire for lower contrast */
+	--text: #E2E8F0;              /* Off-White (softer than pure white) */
+	--text-muted: #cfc7d8;        /* Softer Violet Mist */
+	--border: #1f2232;            /* Palette deep border */
+	--border2: #171C38;
+
+	/* Optional highlight from palette */
+	--highlight: #dbccde;         /* Violet Mist */
+}
+
+/* Peak Geek — updated to provided green/blue palette */
+.theme-peak-geek {
+	/* Greens */
+	--accent: #48C353;         /* UFO Green (hover/active) */
+	--accent-600: #20AF24;     /* Yellow-Green (default link) */
+	--accent-soft: rgba(72,195,83,.18); /* slightly stronger tint */
+
+	/* Deep tech background with readable text */
+	--bg: linear-gradient(180deg, #071E2A 0%, #0A1020 100%); /* deep navy/teal mix */
+	--surface: #111827;        /* Near-Black Surface */
+	--text: #E2E8F0;           /* Off-White */
+	--text-muted: #94A3B8;     /* Muted Slate */
+	--border: #1F2937;
+
+	/* Blue highlight from palette for accents/tints */
+	--highlight: #30BEE1;      /* Picton Blue */
+}
+
+/* Base element styling using variables */
+html, body {
+	background: var(--bg);
+	color: var(--text);
+	font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+	margin: 0;
+	padding: 0;
+}
+
+a { color: var(--accent-600); }
+a:hover { color: var(--accent); }
+
+/* Surfaces (cards/containers) helper */
+.surface {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 0.5rem;
+}

@@ -1,0 +1,99 @@
+{
+  "services": {
+    "title": "Reliable IT + software help for real-world teams.",
+    "intro": "I design, fix, and document the systems you rely on—networks, Wi-Fi, phones, security, websites, and custom software. Small business, venue, or home studio—I keep it simple, stable, and well-labeled.",
+    "categories": [
+      {
+        "name": "Networking Support",
+        "items": [
+          "POS, phone, security, and intercom systems",
+          "Managed switching, VLANs, QoS, and clean rack builds",
+          "Wi-Fi design/tuning, heatmapping, and guest/admin separation",
+          "Router/firewall setup, VPN, and remote access",
+          "Clear diagrams, IP maps, and change logs"
+        ]
+      },
+      {
+        "name": "Home Installation",
+        "items": [
+          "Security cameras + NVRs with sensible retention",
+          "Wi-Fi/Internet fixes and coverage planning",
+          "Living-room and studio A/V (routing that makes sense)",
+          "IoT device onboarding and network safety"
+        ]
+      },
+      {
+        "name": "Data Management",
+        "items": [
+          "Excel/Sheets cleanup and automation",
+          "IT inventory and asset tracking",
+          "IP addressing and documentation that humans can read"
+        ]
+      },
+      {
+        "name": "Website Management",
+        "items": [
+          "HTML/CSS/JS/PHP updates and fixes",
+          "Soft-coding app support (WordPress/Wix/Squarespace, etc.)",
+          "AWS/Amplify or App Engine deployment and CI basics",
+          "Site care: backups, uptime checks, and small feature adds"
+        ]
+      },
+      {
+        "name": "Full-Stack Software Solutions",
+        "items": [
+          "Frontend: Angular / React",
+          "Backend: Spring Boot / Node",
+          "RESTful APIs, authentication, and integrations",
+          "Dockerized services and simple cloud hosting",
+          "Practical docs and handoff so you can own it"
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "role": "Technical Support Specialist",
+        "company": "Orion Integration Services",
+        "bullets": [
+          "Troubleshot diverse client network environments",
+          "Installed/managed Wi-Fi and wired infrastructure",
+          "Recommended and deployed hardware/software",
+          "Documented networking data and changes"
+        ]
+      },
+      {
+        "role": "Assistant Systems Engineer",
+        "company": "Monarch Mountain",
+        "bullets": [
+          "Supported LAN, AD, DNS, VM, and NAS",
+          "Managed Microsoft 365 domain, anti-virus, and user data",
+          "Installed and maintained informational systems",
+          "Wrote and maintained system documentation"
+        ]
+      }
+    ],
+    "packages": [
+      {
+        "name": "Network Refresh",
+        "summary": "Audit, quick fixes, labeled diagrams, roadmap",
+        "startingPrice": null
+      },
+      {
+        "name": "Wi-Fi Pro",
+        "summary": "Design, AP placement, tuning, validation report",
+        "startingPrice": null
+      },
+      {
+        "name": "Website Care",
+        "summary": "Updates, backups, uptime checks, small features",
+        "startingPrice": null
+      },
+      {
+        "name": "App Starter",
+        "summary": "API + frontend scaffold, auth, deployments, readme",
+        "startingPrice": null
+      }
+    ],
+    "cta": "Tell me what’s breaking or what you want to build. I’ll propose the smallest reliable fix first."
+  }
+}

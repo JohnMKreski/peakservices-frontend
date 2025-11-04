@@ -1,0 +1,37 @@
+{
+  "work": {
+    "title": "Building dependable systems — cables, code, and everything in between.",
+    "intro": "Every project starts with a need: faster Wi-Fi, a cleaner workflow, a smarter tool. Geek turns those ideas into real solutions through practical engineering, clear documentation, and reliable support.",
+    "examples": [
+      {
+        "name": "Event Venue Network Rebuild",
+        "summary": "Replaced unmanaged switches with a segmented design and managed Wi-Fi for 500+ guests."
+      },
+      {
+        "name": "Conference Room Integration",
+        "summary": "Designed AV control with simplified signal routing and remote monitoring."
+      },
+      {
+        "name": "Full-Stack Event App",
+        "summary": "Built an Angular + Spring Boot app to manage events, automate notifications, and sync cloud data."
+      },
+      {
+        "name": "Camera & Security Deployment",
+        "summary": "Installed NVR-based systems with mapped ports, user roles, and encrypted storage."
+      }
+    ],
+    "focusAreas": [
+      "Network architecture, cabling, and wireless optimization",
+      "API and web app development",
+      "Dockerized services and CI/CD pipelines",
+      "Documentation and knowledge transfer"
+    ],
+    "process": [
+      { "name": "Assess", "summary": "Audit the environment or problem." },
+      { "name": "Plan", "summary": "Create a realistic roadmap with clear outcomes." },
+      { "name": "Build", "summary": "Implement, document, and test." },
+      { "name": "Support", "summary": "Maintain, monitor, and iterate." }
+    ],
+    "cta": "See a problem you recognize? Reach out — I’ll share examples that match your setup and a plan that fits your budget."
+  }
+}

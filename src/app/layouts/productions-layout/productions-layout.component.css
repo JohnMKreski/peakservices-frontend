@@ -1,0 +1,14 @@
+/* Layout container for Productions */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+.container {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 1rem;
+  flex: 1 0 auto; /* Take remaining space so footer sticks to bottom */
+}

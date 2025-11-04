@@ -1,0 +1,19 @@
+<header class="header">
+  <div class="brand">
+    <a class="ps-link ps-icon-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" aria-label="Peak Services">
+      <img class="ps-icon" src="/brand/peak-services/icon-light.png" alt="Peak Services" width="28" height="28" decoding="async" />
+    </a>
+    <span class="brand-divider" aria-hidden="true"></span>
+    <a class="section-link" routerLink="/productions" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <img class="section-icon" src="/brand/peak-productions/icon-light.png" alt="" aria-hidden="true" />
+      <span>Peak Productions</span>
+    </a>
+  </div>
+  <nav>
+    <a routerLink="/productions" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"> Home</a>
+    <a routerLink="/productions/about" routerLinkActive="active">About</a>
+    <a routerLink="/productions/services" routerLinkActive="active">Services</a>
+    <a routerLink="/productions/work" routerLinkActive="active">Work</a>
+    <a routerLink="/productions/mtsg" routerLinkActive="active">MTSG</a>
+  </nav>
+</header>

@@ -1,0 +1,63 @@
+/* Mobile-first header styles: minimal and accessible */
+:host {
+  display: block;
+  border-bottom: 1px solid #e5e7eb; /* light gray */
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+}
+
+.brand {
+  font-weight: 600;
+}
+
+.menu-btn {
+  background: none;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.5rem;
+}
+
+nav {
+  display: none;
+}
+
+nav.open {
+  display: block;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0 0;
+}
+
+nav li {
+  margin: 0.25rem 0;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+/* >= 768px: show menu inline and hide toggle button */
+@media (min-width: 768px) {
+  .menu-btn {
+    display: none;
+  }
+  nav {
+    display: block !important;
+  }
+  nav ul {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+  }
+  nav li {
+    margin: 0;
+  }
+}

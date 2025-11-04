@@ -1,0 +1,33 @@
+/* Mobile-first app shell layout */
+:host {
+  display: block;
+}
+
+.container {
+  max-width: 72rem; /* ~1152px */
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #2563eb;
+  border-radius: 0.25rem;
+  background: #eff6ff;
+}
+
+main {
+  padding-block: 1rem;
+}

@@ -1,0 +1,24 @@
+<header class="header">
+  <div class="brand">
+    <a routerLink="/">Peak Services</a>
+  </div>
+  <button
+    type="button"
+    class="menu-btn"
+    aria-label="Toggle navigation menu"
+    [attr.aria-expanded]="isMenuOpen"
+    (click)="toggleMenu()"
+  >
+    Menu
+  </button>
+</header>
+
+<nav [class.open]="isMenuOpen">
+  <ul>
+    <li><a routerLink="/">Home</a></li>
+    <li><a routerLink="/geek">Peak Geek</a></li>
+    <li><a routerLink="/productions">Peak Productions</a></li>
+    <li><a routerLink="/mtsg">MTSG</a></li>
+  </ul>
+  <!-- If you later add sub-brands landing, you can highlight active link with RouterLinkActive -->
+</nav>

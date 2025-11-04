@@ -1,0 +1,8 @@
+<section *ngIf="content$ | async as c">
+  <div *ngIf="c.fallback" role="status" aria-live="polite"
+       style="background:#fff3cd;border:1px solid #ffeeba;padding:.5rem .75rem;border-radius:.25rem;color:#856404;margin-bottom:1rem;font-size:.875rem">
+    Placeholder content is shown. Add a JSON file for this page to replace it.
+  </div>
+  <h1>{{ c.title }}</h1>
+  <p *ngFor="let p of c.paragraphs">{{ p }}</p>
+</section>

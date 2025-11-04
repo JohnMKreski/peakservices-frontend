@@ -1,0 +1,37 @@
+<section *ngIf="services$ | async as s">
+  <div *ngIf="s.fallback" role="status" aria-live="polite"
+       style="background:#fff3cd;border:1px solid #ffeeba;padding:.5rem .75rem;border-radius:.25rem;color:#856404;margin-bottom:1rem;font-size:.875rem">
+    Placeholder content is shown. Add a JSON file for this page to replace it.
+  </div>
+
+  <h1>{{ s.title }}</h1>
+  <p *ngIf="s.intro">{{ s.intro }}</p>
+
+  <div *ngFor="let cat of s.categories">
+    <h2 style="margin-top:1.5rem">{{ cat.name }}</h2>
+    <ul>
+      <li *ngFor="let item of cat.items">{{ item }}</li>
+    </ul>
+  </div>
+
+  <div *ngIf="s.experience?.length">
+    <h2 style="margin-top:1.5rem">Experience</h2>
+    <div *ngFor="let exp of s.experience" style="margin-bottom:1rem">
+      <h3 style="margin:.5rem 0">{{ exp.role }} — {{ exp.company }}</h3>
+      <ul>
+        <li *ngFor="let b of exp.bullets">{{ b }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div *ngIf="s.packages?.length">
+    <h2 style="margin-top:1.5rem">Starter Packages</h2>
+    <ul>
+      <li *ngFor="let pkg of s.packages">
+        <strong>{{ pkg.name }}</strong> — {{ pkg.summary }}<span *ngIf="pkg.startingPrice"> (from ${{ pkg.startingPrice }})</span>
+      </li>
+    </ul>
+  </div>
+
+  <p *ngIf="s.cta" style="margin-top:1.5rem"><strong>{{ s.cta }}</strong></p>
+</section>

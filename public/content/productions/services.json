@@ -1,0 +1,100 @@
+{
+  "services": {
+    "title": "Sound, light, and energy — built for every stage.",
+    "intro": "Productions covers every angle of live performance — from the mix to the moment the lights hit. I work with artists, venues, and event organizers to bring music and experiences to life through sound, visuals, and precision engineering. Whether it’s a wedding, a local festival, or a live show, my goal is to create smooth, reliable production that lets the art shine.",
+    "categories": [
+      {
+        "name": "Local Disc Jockey",
+        "items": [
+          "Weddings",
+          "Sporting events",
+          "Private parties",
+          "Live shows and festivals"
+        ]
+      },
+      {
+        "name": "Live Sound Engineer",
+        "items": [
+          "Theater performances and live concerts",
+          "Audio/video system support",
+          "Multi-source mixing and signal routing",
+          "On-site troubleshooting and optimization"
+        ]
+      },
+      {
+        "name": "Production",
+        "items": [
+          "Ableton Live production and composition",
+          "Studio production and artist collaboration",
+          "Audio arrangement, remixing, and session organization",
+          "Support for recording and post-production workflows"
+        ]
+      },
+      {
+        "name": "Studio Mix Engineer",
+        "items": [
+          "Recorded mix and master services",
+          "Live mix support for bands and venues",
+          "Studio session setup and monitoring"
+        ]
+      },
+      {
+        "name": "Lighting & Visual Design",
+        "items": [
+          "DMX programming and cue design",
+          "Stage lighting setup and control",
+          "Projection and visual synchronization",
+          "Creative lighting for music and performance spaces"
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "role": "A/V Engineer",
+        "company": "City of Salida",
+        "bullets": [
+          "Installed and operated live event equipment",
+          "Mixed live sound and managed visual systems",
+          "Troubleshot stage and system tech under pressure",
+          "Collaborated with artists and performers",
+          "Delivered consistent, client-focused results"
+        ]
+      },
+      {
+        "role": "Contracted A/V Technician",
+        "company": "Stoke (Salida, CO)",
+        "bullets": [
+          "Managed setup and teardown for events and concerts",
+          "Mixed and monitored live sound and lighting systems",
+          "Ensured smooth performance flow for artists and audiences"
+        ]
+      },
+      {
+        "role": "DJ",
+        "company": "Monarch Mountain",
+        "bullets": [
+          "Provided music for seasonal and resort events",
+          "Mixed and adapted live sound for outdoor conditions",
+          "Self-contained setup and teardown"
+        ]
+      },
+      {
+        "role": "DJ",
+        "company": "City of Salida",
+        "bullets": [
+          "Played community events, private gatherings, and festivals",
+          "Managed live sound environments for varied audiences"
+        ]
+      },
+      {
+        "role": "DJ",
+        "company": "Monster Energy",
+        "bullets": [
+          "Provided live music for ski resort closing events",
+          "Delivered high-energy mixes with self-contained setup"
+        ]
+      }
+    ],
+    "cta": "Need sound, lights, or a mix that connects? Let’s build your next event from the ground up."
+  }
+}

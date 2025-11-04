@@ -1,0 +1,65 @@
+{
+  "work": {
+    "title": "Every event tells a story — I help it sound and look right.",
+    "intro": "From live concerts to private weddings, my work is all about creating experiences that connect. I’ve mixed sound for local artists, designed lighting for community events, and built production setups that make performances run smoothly no matter the venue.",
+    "details": [
+      "Productions is built on adaptability — every stage, every artist, and every crowd is different. I focus on reading the space, setting the energy, and giving performers the confidence to do what they do best."
+    ],
+    "examples": [
+      {
+        "name": "SteamPlant Event Center (Salida, CO)",
+        "bullets": [
+          "Mixed and managed live sound for concerts, weddings, and public events.",
+          "Coordinated stage setups, microphones, monitors, and lighting cues.",
+          "Supported local and touring artists with setup and technical direction."
+        ]
+      },
+      {
+        "name": "Stoke (Salida, CO)",
+        "bullets": [
+          "Contracted as a sound and lighting engineer for live music events.",
+          "Managed front-of-house sound and lighting design in an intimate venue setting.",
+          "Collaborated directly with artists to fine-tune their on-stage experience."
+        ]
+      },
+      {
+        "name": "Monarch Mountain",
+        "bullets": [
+          "Resident DJ for mountain events and closing-day celebrations.",
+          "Provided self-contained audio systems for outdoor use.",
+          "Adapted mixes for weather conditions and diverse audiences."
+        ]
+      },
+      {
+        "name": "City of Salida Events",
+        "bullets": [
+          "Community DJ and event sound technician for outdoor and indoor shows.",
+          "Managed audio for ceremonies, live bands, and performance art events."
+        ]
+      },
+      {
+        "name": "Private Productions & Weddings",
+        "bullets": [
+          "Provided DJ, sound, and lighting setups for private events across Colorado.",
+          "Customized playlists, lighting moods, and live-mix pacing for each client."
+        ]
+      },
+      {
+        "name": "Creative Work",
+        "bullets": [
+          "Produced and mixed original music in Ableton Live.",
+          "Recorded, arranged, and mastered small studio projects.",
+          "Collaborated with local musicians on remixes and live sets.",
+          "Designed lighting and visual synchronization for live DJ performances."
+        ]
+      }
+    ],
+    "process": [
+      { "name": "Plan", "summary": "Understand the event’s goals, layout, and performance needs." },
+      { "name": "Build", "summary": "Set up sound, lighting, and visuals that fit the venue." },
+      { "name": "Mix", "summary": "Balance energy, clarity, and mood during the event." },
+      { "name": "Support", "summary": "Troubleshoot, adapt, and ensure everything runs smoothly." }
+    ],
+    "cta": "No two shows are the same — that’s what makes this fun. Let’s plan your next event and make it unforgettable."
+  }
+}
