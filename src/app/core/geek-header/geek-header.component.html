@@ -4,15 +4,43 @@
       <img class="ps-icon" src="/brand/peak-services/icon-light.png" alt="Peak Services" width="28" height="28" decoding="async" />
     </a>
     <span class="brand-divider" aria-hidden="true"></span>
-    <a class="section-link" routerLink="/geek" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <a class="section-link section-geek" routerLink="/geek" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
       <img class="section-icon" src="/brand/peak-geek/icon-light.png" alt="" aria-hidden="true" />
       <span>Peak Geek</span>
     </a>
+    <span class="brand-divider" aria-hidden="true"></span>
+    <a class="section-link section-beats" routerLink="/productions" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <img class="section-icon" src="/brand/peak-productions/icon-light.png" alt="" aria-hidden="true" />
+      <span>Peak Beats</span>
+    </a>
   </div>
+
+  <!-- Desktop nav -->
   <nav>
-    <a routerLink="/geek" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"> Home</a>
-    <a routerLink="/geek/about" routerLinkActive="active">About</a>
-    <a routerLink="/geek/services" routerLinkActive="active">Services</a>
-    <a routerLink="/geek/work" routerLinkActive="active">Work</a>
+    <a [routerLink]="['/geek']" fragment="services">Services</a>
+    <a [routerLink]="['/geek']" fragment="work">Work</a>
+    <a [routerLink]="['/geek']" fragment="experience">Experience</a>
+    <a [routerLink]="['/geek']" fragment="contact">Contact</a>
   </nav>
+
+  <!-- Hamburger (mobile only) -->
+  <button class="menu-toggle" (click)="toggle()" [attr.aria-expanded]="menuOpen" aria-label="Toggle menu">
+    <svg *ngIf="!menuOpen" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24">
+      <line x1="3" y1="6"  x2="21" y2="6"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+    <svg *ngIf="menuOpen" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24">
+      <line x1="18" y1="6" x2="6" y2="18"/>
+      <line x1="6"  y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
 </header>
+
+<!-- Mobile nav panel -->
+<nav class="mobile-nav" *ngIf="menuOpen">
+  <a [routerLink]="['/geek']" fragment="services" (click)="close()">Services</a>
+  <a [routerLink]="['/geek']" fragment="work" (click)="close()">Work</a>
+  <a [routerLink]="['/geek']" fragment="experience" (click)="close()">Experience</a>
+  <a [routerLink]="['/geek']" fragment="contact" (click)="close()">Contact</a>
+</nav>

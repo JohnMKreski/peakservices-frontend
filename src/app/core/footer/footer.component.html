@@ -1,37 +1,37 @@
 <footer>
-  <div class="container">
-    <div class="footer-split">
-      <!-- Left brand panel -->
-      <section class="brand-panel" aria-label="Peak Services">
-        <div class="brand-row">
-          <img class="brand-logo" src="/brand/peak-services/logo-light.png" alt="" aria-hidden="true" />
-        </div>
-        <p class="tagline">Tech + Art, Engineered.</p>
-        <p class="copyright">© 2022-{{ year }} Peak Services</p>
-      </section>
+  <div class="max-w-6xl mx-auto px-6 py-12">
+    <div class="flex flex-col md:flex-row gap-10 md:gap-16">
 
-      <!-- Divider between brand and links -->
-      <div class="footer-divider" aria-hidden="true"></div>
-
-      <!-- Right links panel -->
-      <div class="links-panel">
-        <nav aria-label="Explore">
-          <h4>Explore</h4>
-          <ul>
-            <li><a routerLink="/">Home</a></li>
-            <li><a routerLink="/geek">Peak Geek</a></li>
-            <li><a routerLink="/productions">Peak Production</a></li>
-          </ul>
-        </nav>
-
-        <nav aria-label="Quick links">
-          <h4>Quick links</h4>
-          <ul>
-            <li><a routerLink="/geek/services">Geek Services</a></li>
-            <li><a routerLink="/productions/services">Production Services</a></li>
-          </ul>
-        </nav>
+      <!-- Brand stamp -->
+      <div class="flex flex-col items-center gap-2 shrink-0">
+        <img src="/brand/peak-services/logo-light.png" alt="Peak Services" class="h-8 w-auto" />
+        <p class="text-[var(--text-muted)] text-xs tracking-wide">Tech + Art, Engineered.</p>
+        <p class="text-[var(--text-muted)] text-[10px]">© 2023–{{ year }} Peak Services</p>
       </div>
+
+      <!-- Divider -->
+      <div class="hidden md:block w-px bg-[color-mix(in_srgb,var(--border)_70%,transparent)] self-stretch"></div>
+
+      <!-- Links -->
+      <div class="flex gap-12 flex-wrap">
+        <div class="flex flex-col gap-3">
+          <h4 class="text-[10px] font-semibold tracking-widest uppercase text-[var(--text-muted)]">Explore</h4>
+          <nav class="flex flex-col gap-2.5">
+            <a routerLink="/" class="text-sm text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150">Home</a>
+            <a routerLink="/geek" class="text-sm text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150">Peak Geek</a>
+            <a routerLink="/productions" class="text-sm text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150">Peak Beats</a>
+          </nav>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h4 class="text-[10px] font-semibold tracking-widest uppercase text-[var(--text-muted)]">Services</h4>
+          <nav class="flex flex-col gap-2.5">
+            <a routerLink="/geek" fragment="services" class="text-sm text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150">Geek Services</a>
+            <a routerLink="/productions" fragment="tiers" class="text-sm text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150">Event Packages</a>
+          </nav>
+        </div>
+      </div>
+
     </div>
   </div>
 </footer>

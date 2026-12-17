@@ -1,184 +1,204 @@
 :host {
   display: block;
+  --splash-bg: #071E2A;
+  --splash-text: #E2E8F0;
+  --splash-muted: #94A3B8;
+  --splash-border: #1F2937;
+  --splash-surface: #111827;
 }
 
+/* ── Full-viewport splash (solid screen, same palette as Geek/Beats) ── */
+.splash {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #071E2A 0%, #0C1F2E 55%, #0A1020 100%);
+  color: var(--splash-text);
+  /* Shares its name with the section headers, so the splash morphs into them */
+  view-transition-name: site-header;
+  /* Lets the cursor glow (z-index -1) sit above this background, behind content */
+  isolation: isolate;
+}
+
+/* ── Hero ── */
 .hero {
-  /* Full-viewport dark hero */
-  height: 100vh;      /* fallback */
-  height: 100dvh;     /* modern dynamic viewport */
-  height: 100svh;     /* small viewport on iOS */
-  box-sizing: border-box; /* include padding inside the set height */
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 2rem 1rem; /* slightly reduced to ensure no overflow */
-  color: #fff;
-  position: relative; /* enable animated overlay */
-  overflow: hidden;
-  background:
-    radial-gradient(50rem 30rem at 20% 0%, rgba(60,210,249,0.18), transparent 55%),
-    radial-gradient(40rem 28rem at 80% 10%, rgba(9,80,205,0.12), transparent 60%),
-    linear-gradient(180deg, #04165D 0%, #071335 60%, #08080c 100%);
-}
-
-.hero h1 {
-  margin: 0 0 0.5rem;
-  font-size: clamp(2rem, 3.5vw, 3rem);
-}
-
-.hero p {
-  color: var(--text-muted);
-  max-width: 60ch;
-  /* larger subheading and more space below */
-  font-size: clamp(1.25rem, 1.4vw, 1.15rem);
-  margin: 0 auto;
-}
-
-/* Subtitle hover letter-spacing effect */
-.subtitle {
-  letter-spacing: 0.03em;
-  transition: letter-spacing 1.4s ease;
-}
-.subtitle:hover {
-  letter-spacing: 0.19em;
-}
-
-
-.container {
-  max-width: 72rem;
-  margin-inline: auto;
-  padding: 0 1rem; /* avoid extra bottom space to prevent overflow */
   position: relative;
-  z-index: 1; /* sit above animated overlay */
-  /* Center the whole block and control vertical rhythm */
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.5rem;
+  overflow: hidden;
+}
+
+/* Green + cyan glow, echoing each section's hero glow */
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 50% at 25% -5%, rgba(72, 195, 83, 0.12), transparent),
+    radial-gradient(ellipse 55% 50% at 75% -5%, rgba(6, 182, 212, 0.12), transparent);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 56rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-height: 100%;
-  gap: clamp(0.5rem, 2.5vh, 1.25rem);
-}
-
-/* Animated gradient overlay for subtle motion */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: -20%;
-  background:
-    radial-gradient(50rem 30rem at 20% 0%, rgba(60,210,249,0.16), transparent 55%),
-    radial-gradient(40rem 28rem at 80% 10%, rgba(9,80,205,0.10), transparent 60%);
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.9; /* visible but not overpowering */
-  animation: hero-swell 38s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-@keyframes hero-swell {
-  0%   { transform: translate3d(-1.5%, -1.5%, 0) rotate(0deg) scale(1.04); }
-  50%  { transform: translate3d( 1%, -0.5%, 0) rotate(6deg)  scale(1.06); }
-  100% { transform: translate3d(-0.5%,  1%, 0) rotate(-5deg) scale(1.05); }
-}
-
-/* Respect reduced motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  .hero::before { animation: none; }
-}
-
-/* Accessible hidden heading while using the logo image */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  text-align: center;
 }
 
 .logo {
-  display: block;
-  width: min(90%, 560px);
+  width: min(80%, 420px);
   height: auto;
-  margin: 0 auto; /* spacing controlled via container gap */
-}
-
-.links {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 0.875rem;
-  margin-top: 0; /* spacing controlled via container gap */
-  width: 100%;
-  max-width: 56rem; /* keep cards comfortable and centered */
-}
-
-.card {
   display: block;
-  text-decoration: none;
-  /* Slightly darker than surface to help light icons pop */
-  background: color-mix(in srgb, var(--surface) 88%, #04165D 12%);
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-  padding: 1.25rem;
-  transition: border-color .2s, box-shadow .2s, transform .1s;
-  color: var(--text); /* keep readable dark text on light card */
 }
 
-.card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-  transform: translateY(10px);
-}
-
-.card h2 {
-  margin: 0 0 0.25rem;
-  font-size: 1.25rem;
-  color: var(--accent-600);
-}
-
-.card p {
-  margin: 0;
-  font-size: .95rem;
-  color: var(--text-muted);
-}
-
-.badge {
-  display: inline-block;
-  padding: 0.125rem 0.5rem;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-600);
-  font-size: 0.75rem;
+.tagline {
+  margin: 0.75rem 0 0;
+  color: var(--splash-muted);
+  font-size: 0.8125rem;
   font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-/* Media/body split layout for cards */
-.card {
-  display: flex;
-  align-items: stretch;
-  padding: 0; /* move padding into body/media */
-  overflow: hidden; /* keep rounded corners when media bg is used */
+.question {
+  margin: 3rem 0 2rem;
+  font-size: clamp(1.875rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--splash-text);
 }
-.card-media {
-  flex: 0 0 108px; /* slightly smaller media column to reduce squish */
+
+/* ── "Tech or tunes?" words: light up with their card on hover ── */
+.word { transition: color 0.2s ease; }
+
+.splash:has(.choice-geek:hover, .choice-geek:focus-visible) .word-tech { color: #48C353; }
+.splash:has(.choice-beats:hover, .choice-beats:focus-visible) .word-tunes { color: #06B6D4; }
+
+/* ── Two choices ── */
+.choices {
+  width: 100%;
   display: grid;
-  place-items: center;
-  padding: 0.75rem;
-  background: linear-gradient(180deg, #071335 0%, #04165D 100%);
-  border-right: 1px solid var(--border);
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
 }
-.card-body {
-  flex: 1 1 auto;
-  padding: 1rem 1.25rem;
+
+.choice {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  text-align: left; /* Ensure natural left-aligned reading inside cards */
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 2rem;
+  text-align: left;
+  text-decoration: none;
+  border: 1px solid var(--splash-border);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--splash-surface) 40%, transparent);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
-.brand-icon {
-  height: 100%;
-  max-height: 80px; /* make logos a bit smaller */
+
+.choice-geek  { --choice-accent: #48C353; --choice-rgb: 72, 195, 83; }
+.choice-beats { --choice-accent: #06B6D4; --choice-rgb: 6, 182, 212; }
+
+/* Badges fly up into the matching header links during the curtain */
+.choice-geek .choice-brand  { view-transition-name: brand-geek; }
+.choice-beats .choice-brand { view-transition-name: brand-beats; }
+
+.choice:hover,
+.choice:focus-visible {
+  border-color: rgba(var(--choice-rgb), 0.5);
+  background: rgba(var(--choice-rgb), 0.05);
+  box-shadow: 0 0 32px rgba(var(--choice-rgb), 0.15);
+}
+
+.choice-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--choice-rgb), 0.3);
+  background: rgba(var(--choice-rgb), 0.1);
+  color: var(--choice-accent);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.choice-icon {
+  height: 16px;
   width: auto;
+}
+
+.choice-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--splash-text);
+  transition: color 0.2s ease;
+}
+
+.choice:hover .choice-title,
+.choice:focus-visible .choice-title { color: var(--choice-accent); }
+
+.choice-desc {
+  color: var(--splash-muted);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.choice-cta {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--choice-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ── Details line ── */
+.details {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--splash-border);
+  font-size: 0.8125rem;
+  color: var(--splash-muted);
+}
+
+.details a {
+  color: var(--splash-muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.details a:hover { color: var(--splash-text); }
+
+.details-divider {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  background: var(--splash-border);
+}
+
+/* ── Mobile ── */
+@media (max-width: 640px) {
+  .choices { grid-template-columns: 1fr; }
+  .choice { padding: 1.5rem; }
+  .question { margin: 2.25rem 0 1.5rem; }
 }

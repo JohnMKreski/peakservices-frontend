@@ -1,35 +1,54 @@
-<section class="hero">
-  <div class="container">
-    <h1 class="sr-only">Peak Services</h1>
-    <img
-      class="logo"
-      src="/brand/peak-services/logo-light.png"
-      alt="Peak Services logo"
-      width="560"
-      height="auto"
-      decoding="async"
-    />
-  <p class="subtitle">Engineering the Space Between Tech and Art.</p>
-    <div class="links">
-      <a class="card" routerLink="/geek">
-        <div class="card-media">
-          <img class="brand-icon" src="/brand/peak-geek/icon-light.png" alt="" aria-hidden="true" />
-        </div>
-        <div class="card-body">
-          <h2>Peak Geek <span class="badge">Engineering</span></h2>
-          <p>Software engineering, architecture, and consulting.</p>
-        </div>
-      </a>
+<div class="splash">
+  <app-cursor-glow [split]="true" />
 
-      <a class="card" routerLink="/productions">
-        <div class="card-media">
-          <img class="brand-icon" src="/brand/peak-productions/icon-light.png" alt="" aria-hidden="true" />
-        </div>
-        <div class="card-body">
-          <h2>Peak Productions <span class="badge">Creative</span></h2>
-          <p>Content, video, and production services.</p>
-        </div>
-      </a>
+  <!-- Hero: one question, two choices. The whole splash is the "curtain"
+       that rises into the section header (see styles.css). -->
+  <main class="hero">
+    <div class="glow" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <img class="logo" src="/brand/peak-services/logo-light.png" alt="Peak Services" width="480" decoding="async" />
+      <p class="tagline">Engineering the Space Between Tech and Art.</p>
+
+      <h1 class="question"><span class="word word-tech">Tech</span> or <span class="word word-tunes">tunes</span>?</h1>
+
+      <div class="choices">
+        <a class="choice choice-geek" routerLink="/geek">
+          <span class="choice-brand">
+            <img class="choice-icon" src="/brand/peak-geek/icon-light.png" alt="" aria-hidden="true" />
+            Peak Geek
+          </span>
+          <span class="choice-title">AV / IT Services</span>
+          <span class="choice-desc">IT infrastructure, AV systems, and custom software for businesses that need technology done right.</span>
+          <span class="choice-cta">
+            Explore Peak Geek
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="choice choice-beats" routerLink="/productions">
+          <span class="choice-brand">
+            <img class="choice-icon" src="/brand/peak-productions/icon-light.png" alt="" aria-hidden="true" />
+            Peak Beats
+          </span>
+          <span class="choice-title">DJ Services</span>
+          <span class="choice-desc">Professional DJ services for weddings, private events, and venues across Colorado.</span>
+          <span class="choice-cta">
+            Explore Peak Beats
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+      </div>
     </div>
+  </main>
+
+  <!-- Small details line (kept from the old home page; easy to remove) -->
+  <div class="details">
+    <span>© 2023–2026 Peak Services</span>
+    <span class="details-divider" aria-hidden="true"></span>
+    <span>Colorado</span>
+    <span class="details-divider" aria-hidden="true"></span>
+    <a href="mailto:hello@peakservices.co">hello&#64;peakservices.co</a>
   </div>
-</section>
+
+</div>

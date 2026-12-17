@@ -1,0 +1,118 @@
+{
+  "hero": {
+    "headline": "Weddings. Parties. Events.",
+    "subheadline": "Peak Beats provides professional DJ services for private, public, and commercial events across Colorado. Music, mixing, and MC — covered.",
+    "cta": "Book an Event"
+  },
+  "eventTypes": [
+    {
+      "name": "Weddings & Private Events",
+      "description": "Ceremonies, receptions, and private gatherings where the music needs to be right. Full timeline coordination and MC duties included."
+    },
+    {
+      "name": "Public & Community Events",
+      "description": "Festivals, sporting events, and community functions. High-energy mixing for larger crowds and open environments."
+    },
+    {
+      "name": "Commercial & Corporate",
+      "description": "Bars, resorts, and business events. Reliable, professional setup with minimal coordination required on your end."
+    }
+  ],
+  "included": {
+    "provided": [
+      "Sound system",
+      "DJ controller and mixer",
+      "Microphones",
+      "Basic lighting (Standard and Premium tiers)"
+    ],
+    "clientProvides": [
+      "Venue and space",
+      "Power access"
+    ],
+    "note": "No rental fees or hidden equipment costs — gear is included in your event package."
+  },
+  "tiers": [
+    {
+      "name": "Basic",
+      "description": "2–4 hours of performance time. Single room, straightforward setup. Great for smaller private events and parties."
+    },
+    {
+      "name": "Standard",
+      "description": "4–6 hours of performance time. Includes MC responsibilities, timeline coordination, and enhanced sound coverage. Suited for weddings, corporate events, and private functions with specific needs."
+    },
+    {
+      "name": "Premium",
+      "description": "6+ hours or multi-segment events. Extended setup, advanced lighting, full MC role, and pre-event coordination with planners or venues. Built for events where nothing can go wrong."
+    }
+  ],
+  "addons": "Add-ons available: additional hours, travel, lighting upgrades, ceremony audio, and custom music requests.",
+  "testimonials": [
+    {
+      "quote": "[Filler: Client testimonial quote goes here.]",
+      "name": "[Client Name]",
+      "context": "[Event type or context]"
+    },
+    {
+      "quote": "[Filler: Client testimonial quote goes here.]",
+      "name": "[Client Name]",
+      "context": "[Event type or context]"
+    }
+  ],
+  "experience": [
+    {
+      "role": "DJ",
+      "company": "Monarch Mountain",
+      "description": "Provided music for seasonal and resort events. Mixed and adapted live sound for outdoor conditions with self-contained setup and teardown."
+    },
+    {
+      "role": "DJ",
+      "company": "Monster Energy",
+      "description": "Provided live music for ski resort closing events. Delivered high-energy mixes with self-contained setup."
+    },
+    {
+      "role": "DJ",
+      "company": "City of Salida",
+      "description": "Played community events, private gatherings, and festivals. Managed live sound environments for varied audiences."
+    }
+  ],
+  "contact": {
+    "prompt": "Ready to book or want to talk through your event? Send me a message with the details and I'll follow up.",
+    "cta": "Book an Event"
+  },
+  "heroImage": {
+    "src": "",
+    "alt": "Peak Beats DJ set"
+  },
+  "gallery": [
+    {
+      "src": "",
+      "alt": "Wedding reception",
+      "caption": "Wedding reception"
+    },
+    {
+      "src": "",
+      "alt": "Mountain resort event",
+      "caption": "Resort event"
+    },
+    {
+      "src": "",
+      "alt": "Private party",
+      "caption": "Private party"
+    },
+    {
+      "src": "",
+      "alt": "Community event",
+      "caption": "Community event"
+    },
+    {
+      "src": "",
+      "alt": "DJ booth setup",
+      "caption": "The setup"
+    },
+    {
+      "src": "",
+      "alt": "Corporate event",
+      "caption": "Corporate event"
+    }
+  ]
+}

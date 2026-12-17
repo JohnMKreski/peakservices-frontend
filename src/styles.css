@@ -1,81 +1,174 @@
-/* Global theme variables and base styles */
+@import "tailwindcss";
 
+/* Brand color tokens — available as Tailwind utilities (text-geek-accent, bg-beats-surface, etc.) */
+@theme {
+  /* Peak Geek */
+  --color-geek-accent:      #48C353;
+  --color-geek-accent-dark: #20AF24;
+  --color-geek-highlight:   #30BEE1;
+  --color-geek-bg:          #071E2A;
+  --color-geek-surface:     #111827;
+  --color-geek-text:        #E2E8F0;
+  --color-geek-muted:       #94A3B8;
+  --color-geek-border:      #1F2937;
+
+  /* Peak Beats */
+  --color-beats-accent:      #06B6D4;
+  --color-beats-accent-dark: #0E7490;
+  --color-beats-highlight:   #67E8F9;
+  --color-beats-bg:          #0C1F2E;
+  --color-beats-surface:     #152D3E;
+  --color-beats-text:        #E2E8F0;
+  --color-beats-muted:       #94A3B8;
+  --color-beats-border:      #1E3D52;
+
+  /* Peak Services (home/shared) */
+  --color-ps-accent:      #3CD2F9;
+  --color-ps-accent-dark: #0950CD;
+  --color-ps-highlight:   #4AF3F8;
+}
+
+/* CSS custom properties for theme switching via layout host classes */
 :root {
-	/* Peak Services — default theme mapped to provided palette */
-	/* Primary blues */
-	--accent: #3CD2F9;         /* Picton Blue (hover/active) */
-	--accent-600: #0950CD;     /* Sapphire (default link) */
-	--accent-soft: rgba(60,210,249,.14);
-
-	/* Fixed Peak Services brand colors (usable inside other themes) */
-	--ps-accent: #3CD2F9;      /* Picton Blue */
-	--ps-accent-600: #0950CD;  /* Sapphire */
-	--ps-accent-soft: rgba(60,210,249,.14);
-
-	/* Light base using brand tones */
-	--bg: #FFFFFF;             /* White */
-	--surface: #FFFFFF;        /* White cards */
-	--text: #04165D;           /* Oxford Blue (body text) */
-	--text-muted: #5567B0;     /* Softened blue for secondary text */
-	--border: #E6F0FF;         /* Subtle blue border */
-
-	/* Optional highlight/accent tint */
-	--highlight: #4AF3F8;      /* Turquoise */
+  --accent: #3CD2F9;
+  --accent-600: #0950CD;
+  --accent-soft: rgba(60,210,249,.14);
+  --ps-accent: #3CD2F9;
+  --ps-accent-600: #0950CD;
+  --ps-accent-soft: rgba(60,210,249,.14);
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --text: #04165D;
+  --text-muted: #5567B0;
+  --border: #E6F0FF;
+  --highlight: #4AF3F8;
 }
 
-/* Peak Productions — softened contrast, styled like Geek but with Productions palette */
 .theme-peak-productions {
-	/* Accents */
-	--accent: #8784c9;            /* Brocade (hover/active) */
-	--accent-600: #394ea7;        /* Dazzling Blue (default link) */
-	--accent-soft: rgba(135,132,201,.16); /* slightly softer tint */
-
-	/* Soft dark base using palette tones (gradient like Geek) */
-	--bg: linear-gradient(180deg, #0A0A12 0%, #0E1222 60%, #0B1638 100%); /* Infinite Night → Deep Blue */
-	--bg-base: #0A0A12; /* solid color for mixing in components */
-	--surface: #1a1921;           /* Lightened Dark Sapphire for lower contrast */
-	--text: #E2E8F0;              /* Off-White (softer than pure white) */
-	--text-muted: #cfc7d8;        /* Softer Violet Mist */
-	--border: #1f2232;            /* Palette deep border */
-	--border2: #171C38;
-
-	/* Optional highlight from palette */
-	--highlight: #dbccde;         /* Violet Mist */
+  --accent: #06B6D4;
+  --accent-600: #0E7490;
+  --accent-soft: rgba(6,182,212,.14);
+  --bg: linear-gradient(180deg, #0C1F2E 0%, #0F2438 60%, #0D2840 100%);
+  --bg-base: #0C1F2E;
+  --surface: #152D3E;
+  --text: #E2E8F0;
+  --text-muted: #94A3B8;
+  --border: #1E3D52;
+  --border2: #162E40;
+  --highlight: #67E8F9;
 }
 
-/* Peak Geek — updated to provided green/blue palette */
 .theme-peak-geek {
-	/* Greens */
-	--accent: #48C353;         /* UFO Green (hover/active) */
-	--accent-600: #20AF24;     /* Yellow-Green (default link) */
-	--accent-soft: rgba(72,195,83,.18); /* slightly stronger tint */
-
-	/* Deep tech background with readable text */
-	--bg: linear-gradient(180deg, #071E2A 0%, #0A1020 100%); /* deep navy/teal mix */
-	--surface: #111827;        /* Near-Black Surface */
-	--text: #E2E8F0;           /* Off-White */
-	--text-muted: #94A3B8;     /* Muted Slate */
-	--border: #1F2937;
-
-	/* Blue highlight from palette for accents/tints */
-	--highlight: #30BEE1;      /* Picton Blue */
+  --accent: #48C353;
+  --accent-600: #20AF24;
+  --accent-soft: rgba(72,195,83,.18);
+  --bg: linear-gradient(180deg, #071E2A 0%, #0A1020 100%);
+  --surface: #111827;
+  --text: #E2E8F0;
+  --text-muted: #94A3B8;
+  --border: #1F2937;
+  --highlight: #30BEE1;
 }
 
-/* Base element styling using variables */
-html, body {
-	background: var(--bg);
-	color: var(--text);
-	font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-	margin: 0;
-	padding: 0;
+/* Base element styles — in @layer base so Tailwind utilities always override */
+@layer base {
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    color: var(--accent-600);
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
 }
 
-a { color: var(--accent-600); }
-a:hover { color: var(--accent); }
-
-/* Surfaces (cards/containers) helper */
+/* Surfaces helper — used by header/footer components */
 .surface {
-	background: var(--surface);
-	border: 1px solid var(--border);
-	border-radius: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+/* Page transitions (View Transitions API, enabled via withViewTransitions()).
+   The page crossfades while the Geek/Beats header links swap places. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 650ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ── Home curtain ─────────────────────────────────────────────────────────
+   The home splash and the section headers share view-transition-name
+   "site-header". app.config.ts adds .vt-curtain-up (home → section) or
+   .vt-curtain-down (section → home) to <html> during those transitions. */
+html.vt-curtain-up::view-transition-group(*),
+html.vt-curtain-up::view-transition-old(*),
+html.vt-curtain-up::view-transition-new(*),
+html.vt-curtain-down::view-transition-group(*),
+html.vt-curtain-down::view-transition-old(*),
+html.vt-curtain-down::view-transition-new(*) {
+  animation-duration: 900ms;
+}
+
+/* The box shrinks/grows between full screen and the 60px header; clip it
+   so the content is cut off by the moving edge, like a curtain. */
+html.vt-curtain-up::view-transition-group(site-header),
+html.vt-curtain-down::view-transition-group(site-header) {
+  overflow: clip;
+}
+
+/* Up: the splash is pinned to the rising bottom edge, then hands over
+   to the real header in the last part of the move. */
+html.vt-curtain-up::view-transition-old(site-header) {
+  inset-block-start: auto;
+  inset-block-end: 0;
+  animation-name: curtain-late-out;
+}
+html.vt-curtain-up::view-transition-new(site-header) {
+  animation-name: curtain-late-in;
+}
+
+/* Down: the header hands over to the splash early, and the splash
+   comes down pinned to the falling bottom edge. */
+html.vt-curtain-down::view-transition-old(site-header) {
+  animation-name: curtain-early-out;
+}
+html.vt-curtain-down::view-transition-new(site-header) {
+  inset-block-start: auto;
+  inset-block-end: 0;
+  animation-name: curtain-early-in;
+}
+
+/* The page under the curtain doesn't fade: it is revealed on the way up
+   and covered on the way down. */
+html.vt-curtain-up::view-transition-old(root),
+html.vt-curtain-down::view-transition-new(root) {
+  animation: none;
+  opacity: 0;
+}
+html.vt-curtain-up::view-transition-new(root),
+html.vt-curtain-down::view-transition-old(root) {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes curtain-late-out { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes curtain-late-in   { 0%, 70% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes curtain-early-out { 0% { opacity: 1; } 30%, 100% { opacity: 0; } }
+@keyframes curtain-early-in  { 0% { opacity: 0; } 30%, 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

@@ -1,0 +1,123 @@
+{
+  "hero": {
+    "headline": "IT systems. AV installs. Custom software.",
+    "subheadline": "Peak Geek handles the technology side of your business — from permanent network infrastructure and event AV setups to custom-built websites and web applications.",
+    "cta": "Get in Touch"
+  },
+  "pillars": [
+    {
+      "name": "IT Systems",
+      "description": "Permanent infrastructure for your business — networks, security cameras, device setup, and ongoing support."
+    },
+    {
+      "name": "AV Systems",
+      "description": "Temporary event setups done right — signal routing, speakers, mixers, and on-site troubleshooting."
+    },
+    {
+      "name": "Custom Software",
+      "description": "Websites and web applications built to your needs, from a simple business site to a full-stack application."
+    }
+  ],
+  "services": [
+    {
+      "name": "IT Systems",
+      "items": [
+        "Network setup — routers, switches, Wi-Fi, VLANs, and clean rack builds",
+        "Security camera systems — placement planning, hardware install, NVR/DVR setup, and remote viewing",
+        "Device provisioning and onboarding",
+        "Troubleshooting and support — network, hardware, and software",
+        "Network optimization — performance tuning, Wi-Fi coverage, bottleneck diagnosis",
+        "Security hardening — firewall configuration, access control, device security",
+        "System documentation — diagrams, IP maps, and change logs"
+      ]
+    },
+    {
+      "name": "AV Systems",
+      "items": [
+        "Signal routing and device integration",
+        "Speaker placement and mixer configuration",
+        "Audio/video system support for performances and events",
+        "On-site troubleshooting and optimization"
+      ]
+    }
+  ],
+  "softwareTiers": [
+    {
+      "name": "Basic Website",
+      "description": "A clean, mobile-first website for businesses that need a professional online presence. Includes static or lightly dynamic pages, a contact form, and basic SEO structure."
+    },
+    {
+      "name": "Custom Business Website",
+      "description": "A fully tailored site with custom layouts, advanced forms, and performance and accessibility built in. Includes hosting coordination and deployment setup."
+    },
+    {
+      "name": "Web Application",
+      "description": "Full-stack builds for businesses that need more than a website — user-facing tools, backend APIs, authentication, databases, and environment separation from development through production."
+    }
+  ],
+  "softwareNote": "All tiers include optional managed hosting and maintenance plans to keep your site stable after launch.",
+  "testimonials": [
+    {
+      "quote": "[Filler: Client testimonial quote goes here.]",
+      "name": "[Client Name]",
+      "context": "[Company or context]"
+    },
+    {
+      "quote": "[Filler: Client testimonial quote goes here.]",
+      "name": "[Client Name]",
+      "context": "[Company or context]"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Technical Support Specialist",
+      "company": "Orion Integration Services",
+      "description": "Troubleshot diverse client network environments, installed and managed Wi-Fi and wired infrastructure, recommended and deployed hardware and software, documented networking data and changes."
+    },
+    {
+      "role": "Assistant Systems Engineer",
+      "company": "Monarch Mountain",
+      "description": "Supported LAN, Active Directory, DNS, virtualization, and NAS. Managed Microsoft 365, anti-virus, and user data. Installed and maintained informational systems and wrote ongoing documentation."
+    }
+  ],
+  "contact": {
+    "prompt": "Have a project in mind or not sure where to start? Send me a message and I'll get back to you.",
+    "cta": "Get in Touch"
+  },
+  "heroImage": {
+    "src": "",
+    "alt": "Peak Geek at work"
+  },
+  "gallery": [
+    {
+      "src": "",
+      "alt": "Network rack build",
+      "caption": "Network rack build"
+    },
+    {
+      "src": "",
+      "alt": "Security camera install",
+      "caption": "Security cameras"
+    },
+    {
+      "src": "",
+      "alt": "Event AV setup",
+      "caption": "Event AV"
+    },
+    {
+      "src": "",
+      "alt": "Wi-Fi coverage project",
+      "caption": "Wi-Fi coverage"
+    },
+    {
+      "src": "",
+      "alt": "Website project",
+      "caption": "Web project"
+    },
+    {
+      "src": "",
+      "alt": "Live sound support",
+      "caption": "Live sound"
+    }
+  ]
+}

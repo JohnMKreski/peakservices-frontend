@@ -25,27 +25,6 @@ export const routes: Routes = [
 						(m) => m.GeekPageComponent,
 					),
 			},
-				{
-					path: 'about',
-					loadComponent: () =>
-						import('./pages/geek-about/geek-about.component').then(
-							(m) => m.GeekAboutComponent,
-						),
-				},
-				{
-					path: 'services',
-					loadComponent: () =>
-						import('./pages/geek-services/geek-services.component').then(
-							(m) => m.GeekServicesComponent,
-						),
-				},
-				{
-					path: 'work',
-					loadComponent: () =>
-						import('./pages/geek-work/geek-work.component').then(
-							(m) => m.GeekWorkComponent,
-						),
-				},
 		],
 	},
 	// Productions section using Productions layout
@@ -61,34 +40,6 @@ export const routes: Routes = [
 						(m) => m.ProductionsPageComponent,
 					),
 			},
-			{
-				path: 'mtsg',
-				loadComponent: () =>
-					import('./pages/mtsg-page/mtsg-page.component').then(
-						(m) => m.MtsgPageComponent,
-					),
-			},
-				{
-					path: 'about',
-					loadComponent: () =>
-						import('./pages/productions-about/productions-about.component').then(
-							(m) => m.ProductionsAboutComponent,
-						),
-				},
-				{
-					path: 'services',
-					loadComponent: () =>
-						import('./pages/productions-services/productions-services.component').then(
-							(m) => m.ProductionsServicesComponent,
-						),
-				},
-				{
-					path: 'work',
-					loadComponent: () =>
-						import('./pages/productions-work/productions-work.component').then(
-							(m) => m.ProductionsWorkComponent,
-						),
-				},
 		],
 	},
 	// Fallback

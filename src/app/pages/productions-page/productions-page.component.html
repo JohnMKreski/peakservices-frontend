@@ -1,14 +1,164 @@
-<section *ngIf="content$ | async as c">
-  <div *ngIf="c.fallback" role="status" aria-live="polite"
-       style="background:#fff3cd;border:1px solid #ffeeba;padding:.5rem .75rem;border-radius:.25rem;color:#856404;margin-bottom:1rem;font-size:.875rem">
-    Placeholder content is shown. Add a JSON file for this page to replace it.
-  </div>
-  <h1>{{ c.title }}</h1>
-  <p *ngFor="let p of c.paragraphs">{{ p }}</p>
-  <div *ngIf="c.highlights?.length">
-    <h2 style="margin-top:1.25rem">Highlights</h2>
-    <ul>
-      <li *ngFor="let h of c.highlights">{{ h }}</li>
-    </ul>
-  </div>
-</section>
+<ng-container *ngIf="page$ | async as p">
+
+  <!-- ─── HERO (text + photo) ──────────────────────────────────────── -->
+  <section id="hero" class="relative px-6 py-16 md:py-20 overflow-hidden">
+    <!-- Radial glow -->
+    <div class="pointer-events-none absolute inset-0"
+         style="background: radial-gradient(ellipse 80% 55% at 50% -10%, rgba(6,182,212,0.15), transparent)"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-10 md:gap-14 md:min-h-[60vh]">
+      <div class="flex flex-col items-start gap-6">
+        <span class="inline-flex items-center px-3 py-1 rounded-full border border-beats-accent/30 bg-beats-accent/10 text-beats-accent text-[11px] font-semibold tracking-widest uppercase">
+          Peak Beats
+        </span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06] text-beats-text">
+          {{ p.hero.headline }}
+        </h1>
+        <p class="text-base md:text-lg text-beats-muted leading-relaxed">
+          {{ p.hero.subheadline }}
+        </p>
+        <a [routerLink]="['/productions']" fragment="contact"
+           class="mt-2 inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-beats-accent text-beats-bg font-semibold text-sm tracking-wide transition-all duration-200 hover:bg-beats-accent-dark hover:shadow-[0_0_28px_rgba(6,182,212,0.4)]">
+          {{ p.hero.cta }}
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <app-photo-frame class="aspect-[4/3]" [photo]="p.heroImage ?? { alt: 'Peak Beats DJ set' }" />
+    </div>
+  </section>
+
+  <!-- ─── EVENTS + WHAT'S INCLUDED ─────────────────────────────────── -->
+  <section id="events" class="py-16 md:py-24 px-6 border-t border-beats-border">
+    <div class="max-w-6xl mx-auto flex flex-col gap-10">
+      <div class="flex flex-col items-center gap-3 text-center">
+        <span class="text-[11px] font-semibold tracking-widest uppercase text-beats-accent">Events</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-beats-text tracking-tight">Every event, covered.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div *ngFor="let type of p.eventTypes"
+             class="group p-6 border border-beats-border rounded-xl bg-beats-surface/40 flex flex-col gap-4 transition-all duration-200 hover:border-beats-accent/40 hover:bg-beats-accent/[0.05] cursor-default">
+          <div class="w-6 h-0.5 bg-beats-accent rounded-full transition-all duration-200 group-hover:w-10"></div>
+          <h3 class="text-base font-semibold text-beats-text transition-colors duration-200 group-hover:text-beats-accent">{{ type.name }}</h3>
+          <p class="text-beats-muted text-sm leading-relaxed">{{ type.description }}</p>
+        </div>
+      </div>
+
+      <div id="included" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="p-6 border border-beats-border rounded-xl bg-beats-surface/40 flex flex-col gap-4">
+          <h3 class="text-[11px] font-semibold tracking-widest uppercase text-beats-accent">Peak Beats Provides</h3>
+          <ul class="flex flex-col gap-2.5">
+            <li *ngFor="let item of p.included.provided"
+                class="flex gap-3 items-start text-beats-muted text-sm leading-relaxed">
+              <span class="mt-[7px] w-1 h-1 rounded-full bg-beats-accent/60 shrink-0"></span>
+              <span>{{ item }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="p-6 border border-beats-border rounded-xl bg-beats-surface/40 flex flex-col gap-4">
+          <h3 class="text-[11px] font-semibold tracking-widest uppercase text-beats-accent">You Provide</h3>
+          <ul class="flex flex-col gap-2.5">
+            <li *ngFor="let item of p.included.clientProvides"
+                class="flex gap-3 items-start text-beats-muted text-sm leading-relaxed">
+              <span class="mt-[7px] w-1 h-1 rounded-full bg-beats-accent/60 shrink-0"></span>
+              <span>{{ item }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p *ngIf="p.included.note" class="text-beats-muted text-xs text-center">{{ p.included.note }}</p>
+    </div>
+  </section>
+
+  <!-- ─── GALLERY ──────────────────────────────────────────────────── -->
+  <section *ngIf="p.gallery?.length" id="gallery" class="py-16 md:py-24 px-6 border-t border-beats-border">
+    <div class="max-w-6xl mx-auto flex flex-col gap-10">
+      <div class="flex flex-col items-center gap-3 text-center">
+        <span class="text-[11px] font-semibold tracking-widest uppercase text-beats-accent">Gallery</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-beats-text tracking-tight">Recent events.</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <app-photo-frame *ngFor="let photo of p.gallery; let first = first"
+                         class="aspect-[4/3]"
+                         [ngClass]="first ? 'col-span-2 md:row-span-2 md:aspect-auto' : ''"
+                         [photo]="photo" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EVENT PACKAGES ──────────────────────────────────────────── -->
+  <section id="tiers" class="py-16 md:py-24 px-6 border-t border-beats-border">
+    <div class="max-w-6xl mx-auto flex flex-col gap-10">
+      <div class="flex flex-col items-center gap-3 text-center">
+        <span class="text-[11px] font-semibold tracking-widest uppercase text-beats-accent">Packages</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-beats-text tracking-tight">Pick your package.</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div *ngFor="let tier of p.tiers"
+             class="group p-6 border border-beats-border rounded-xl bg-beats-surface/40 flex flex-col gap-3 transition-all duration-200 hover:border-beats-accent/40 hover:bg-beats-accent/[0.05]">
+          <h3 class="text-base font-semibold text-beats-text transition-colors duration-200 group-hover:text-beats-accent">{{ tier.name }}</h3>
+          <p class="text-beats-muted text-sm leading-relaxed">{{ tier.description }}</p>
+        </div>
+      </div>
+      <p *ngIf="p.addons" class="text-beats-muted text-xs text-center">{{ p.addons }}</p>
+    </div>
+  </section>
+
+  <!-- ─── TRACK RECORD (testimonials + experience) ─────────────────── -->
+  <section id="experience" class="py-16 md:py-24 px-6 border-t border-beats-border">
+    <div class="max-w-6xl mx-auto flex flex-col gap-10">
+      <div class="flex flex-col items-center gap-3 text-center">
+        <span class="text-[11px] font-semibold tracking-widest uppercase text-beats-accent">Track Record</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-beats-text tracking-tight">On the decks.</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-6">
+        <div id="testimonials" class="flex flex-col gap-3">
+          <h3 class="text-[11px] font-semibold tracking-widest uppercase text-beats-muted">What clients say</h3>
+          <div *ngFor="let t of p.testimonials"
+               class="p-6 border border-beats-border rounded-xl bg-beats-surface/40 flex flex-col gap-5">
+            <blockquote class="text-beats-text text-sm leading-relaxed italic">
+              "{{ t.quote }}"
+            </blockquote>
+            <div class="flex flex-col gap-0.5 pt-4 border-t border-beats-border">
+              <span class="text-beats-text text-sm font-semibold">{{ t.name }}</span>
+              <span class="text-beats-muted text-xs">{{ t.context }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="text-[11px] font-semibold tracking-widest uppercase text-beats-muted">Experience</h3>
+          <div *ngFor="let exp of p.experience"
+               class="p-6 border border-beats-border rounded-xl bg-beats-surface/40 flex flex-col gap-3">
+            <div class="flex flex-col gap-1">
+              <h4 class="text-sm font-semibold text-beats-text">{{ exp.role }}</h4>
+              <span class="text-[11px] font-semibold tracking-widest uppercase text-beats-accent">{{ exp.company }}</span>
+            </div>
+            <p class="text-beats-muted text-sm leading-relaxed">{{ exp.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ────────────────────────────────────────────────────── -->
+  <section id="contact" class="py-16 md:py-24 px-6 border-t border-beats-border">
+    <div class="max-w-2xl mx-auto">
+      <div class="p-8 md:p-12 border border-beats-accent/25 rounded-2xl flex flex-col items-center text-center gap-5"
+           style="background: radial-gradient(ellipse 100% 100% at 50% 0%, rgba(6,182,212,0.08), transparent)">
+        <span class="text-[11px] font-semibold tracking-widest uppercase text-beats-accent">Book an Event</span>
+        <h2 class="text-3xl font-bold text-beats-text tracking-tight">Let's make it happen.</h2>
+        <p class="text-beats-muted text-sm leading-relaxed max-w-sm">{{ p.contact.prompt }}</p>
+        <a [routerLink]="['/productions']" fragment="contact"
+           class="mt-2 inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-beats-accent text-beats-bg font-semibold text-sm tracking-wide transition-all duration-200 hover:bg-beats-accent-dark hover:shadow-[0_0_28px_rgba(6,182,212,0.4)]">
+          {{ p.contact.cta }}
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</ng-container>

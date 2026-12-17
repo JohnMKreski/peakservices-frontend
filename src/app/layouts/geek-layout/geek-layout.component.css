@@ -5,10 +5,10 @@
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
+  /* Lets the cursor glow (z-index -1) sit above this background, behind content */
+  isolation: isolate;
 }
-.container {
-  max-width: 72rem;
-  margin-inline: auto;
-  padding: 1rem;
-  flex: 1 0 auto; /* Take remaining space so footer sticks to bottom */
+
+main {
+  flex: 1 0 auto;
 }
